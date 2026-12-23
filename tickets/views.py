@@ -3,14 +3,20 @@ from django.views.generic import ListView, DetailView, CreateView, UpdateView
 from .forms import TicketForm
 from .models import Ticket
 
-
 class TicketListView(LoginRequiredMixin, ListView):
     model = Ticket
     template_name = "tickets/ticket_list.html"
     context_object_name = "tickets"
     ordering = ["-created_at", "-pk"]
 
-
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["total"] = Ticket.objects.count()
+        context["high"] = Ticket.objects.filter(priority="High").count()
+        context["medium"] = Ticket.objects.filter(priority="Medium").count()
+        context["low"] = Ticket.objects.filter(priority="Low").count()
+        return context
+    
 class TicketDetailView(LoginRequiredMixin, DetailView):
     model = Ticket
     template_name = "tickets/ticket_detail.html"

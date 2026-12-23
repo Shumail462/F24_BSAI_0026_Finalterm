@@ -8,7 +8,29 @@
     <p class="muted">View reported campus IT issues, newest first.</p>
   </div>
 </div>
+<div class="stats-grid">
+    <div class="stat-card total">
+        <span>Total Tickets</span>
+        <h2>{{ total }}</h2>
+    </div>
+
+    <div class="stat-card high">
+        <span>High Priority</span>
+        <h2>{{ high }}</h2>
+    </div>
+
+    <div class="stat-card medium">
+        <span>Medium Priority</span>
+        <h2>{{ medium }}</h2>
+    </div>
+
+    <div class="stat-card low">
+        <span>Low Priority</span>
+        <h2>{{ low }}</h2>
+    </div>
+</div>
 <section class="panel">
+
   {% if tickets %}
   <div class="table-scroll">
     <table class="ticket-table">

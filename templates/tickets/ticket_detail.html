@@ -1,25 +1,86 @@
 {% extends "base.html" %}
-{% block title %}{{ ticket.title }}{% endblock %}
+
+{% block title %}Ticket Details{% endblock %}
+
 {% block content %}
-<a class="back-link" href="{% url 'ticket_list' %}">← Back to tickets</a>
-<div class="page-heading">
-  <div>
-    <p class="eyebrow">Ticket #{{ ticket.pk }}</p>
-    <h1>{{ ticket.title }}</h1>
-    <span class="priority priority-{{ ticket.priority|lower }}">{{ ticket.get_priority_display }}</span>
-  </div>
-  {% if user == ticket.reporter %}
-  <a class="btn-main" href="{% url 'ticket_update' ticket.pk %}">Edit</a>
-  {% endif %}
-</div>
-<section class="panel detail-panel">
-  <h2>Description</h2>
-  <div class="description">{{ ticket.description|linebreaks }}</div>
-  <dl class="detail-grid">
-    <div><dt>Category</dt><dd>{{ ticket.category.name }}</dd></div>
-    <div><dt>Reporter</dt><dd>{{ ticket.reporter.username }}</dd></div>
-    <div><dt>Priority</dt><dd>{{ ticket.get_priority_display }}</dd></div>
-    <div><dt>Created</dt><dd>{{ ticket.created_at|date:"d M Y, g:i A" }}</dd></div>
-  </dl>
+
+<a class="back-link" href="{% url 'ticket_list' %}">
+    ← Back to Dashboard
+</a>
+
+<section class="welcome-banner">
+
+    <div>
+        <p>Ticket #{{ ticket.pk }}</p>
+        <h1>{{ ticket.title }}</h1>
+        <p>University IT Support Request</p>
+    </div>
+
+    {% if user == ticket.reporter %}
+
+    <a class="welcome-button" href="{% url 'ticket_update' ticket.pk %}">
+        Edit Ticket
+    </a>
+
+    {% endif %}
+
 </section>
+
+<div class="ticket-detail-layout">
+
+    <section class="panel detail-panel">
+
+        <h2>Issue Description</h2>
+
+        <hr>
+
+        <div class="description">
+            {{ ticket.description|linebreaks }}
+        </div>
+
+    </section>
+
+    <section class="panel detail-panel">
+
+        <h2>Ticket Information</h2>
+
+        <hr>
+
+        <div class="info-item">
+            <span>Ticket ID</span>
+            <strong>#{{ ticket.pk }}</strong>
+        </div>
+
+        <div class="info-item">
+            <span>Priority</span>
+
+            <span class="priority priority-{{ ticket.priority|lower }}">
+                {{ ticket.get_priority_display }}
+            </span>
+        </div>
+
+        <div class="info-item">
+            <span>Category</span>
+            <strong>{{ ticket.category.name }}</strong>
+        </div>
+
+        <div class="info-item">
+            <span>Reported By</span>
+            <strong>{{ ticket.reporter.username }}</strong>
+        </div>
+
+        <div class="info-item">
+            <span>Created On</span>
+            <strong>{{ ticket.created_at|date:"d M Y" }}</strong>
+        </div>
+
+        <div class="info-item">
+            <span>Time</span>
+            <strong>{{ ticket.created_at|date:"g:i A" }}</strong>
+        </div>
+
+    </section>
+
+</div>
+
 {% endblock %}
