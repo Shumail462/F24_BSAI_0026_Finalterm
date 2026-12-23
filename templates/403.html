@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Access denied{% endblock %}
+{% block content %}
+<section class="panel empty">
+  <p class="eyebrow">403 · Access denied</p>
+  <h1>You cannot edit this ticket.</h1>
+  <p class="muted">Only the person who reported the ticket may edit it.</p>
+  <p><a class="btn-main" href="{% url 'ticket_list' %}">Back to tickets</a></p>
+</section>
+{% endblock %}

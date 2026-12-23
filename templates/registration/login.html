@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="panel login-panel">
+  <p class="eyebrow">University IT Helpdesk</p>
+  <h1>Log in to CampusFix</h1>
+  <p class="muted">Use your staff or student account to access tickets.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+    <div class="form-field">
+      {{ field.label_tag }}
+      {{ field }}
+      {{ field.errors }}
+    </div>
+    {% endfor %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn-main" type="submit">Log in</button>
+  </form>
+</section>
+{% endblock %}

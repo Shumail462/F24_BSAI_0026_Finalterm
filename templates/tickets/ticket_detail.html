@@ -8,6 +8,9 @@
     <h1>{{ ticket.title }}</h1>
     <span class="priority priority-{{ ticket.priority|lower }}">{{ ticket.get_priority_display }}</span>
   </div>
+  {% if user == ticket.reporter %}
+  <a class="btn-main" href="{% url 'ticket_update' ticket.pk %}">Edit</a>
+  {% endif %}
 </div>
 <section class="panel detail-panel">
   <h2>Description</h2>

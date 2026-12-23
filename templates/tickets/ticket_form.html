@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Edit ticket{% else %}New ticket{% endif %}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'ticket_list' %}">← Back to tickets</a>
+<div class="page-heading">
+  <div><h1>{% if object %}Edit ticket{% else %}New ticket{% endif %}</h1>
+    <p class="muted">Describe the IT issue and choose its priority.</p></div>
+</div>
+<section class="panel form-panel">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+    <div class="form-field">
+      {{ field.label_tag }}
+      {{ field }}
+      {{ field.errors }}
+    </div>
+    {% endfor %}
+    <div class="form-actions">
+      <button type="submit" class="btn-main">Save</button>
+      <a class="btn-secondary-local" href="{% if object %}{% url 'ticket_detail' object.pk %}{% else %}{% url 'ticket_list' %}{% endif %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
