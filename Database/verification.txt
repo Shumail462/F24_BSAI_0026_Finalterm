@@ -1,0 +1,12 @@
+Verification performed against a temporary PostgreSQL 16.2 server:
+- Django migrations applied successfully, including tickets.0001_initial.
+- Admin forms submitted to create two categories, two normal users and three tickets.
+- Superuser created in the verification database.
+- High-priority ORM query returned Slow Wi-Fi in Lab 2; Network count was 1.
+- Seven Django automated tests passed on PostgreSQL: login/logout, protected
+  pages, list/detail ordering, empty list, short title/automatic reporter,
+  reporter-only editing, and FK deletion behavior.
+- PostgreSQL SELECT output is in postgresql_verified_output.txt.
+
+The verification database is separate from the student's local PostgreSQL.
+Run README setup to create and populate the database on your computer.

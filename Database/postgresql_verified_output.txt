@@ -1,0 +1,20 @@
+ id |   name   
+----+----------
+  1 | Network
+  2 | Hardware
+(2 rows)
+
+ id |          title           | priority | category | reporter |          created_at           
+----+--------------------------+----------+----------+----------+-------------------------------
+  1 | Slow Wi-Fi in Lab 2      | High     | Network  | student1 | 2026-12-23 09:39:25.642445+05
+  2 | Projector not displaying | Medium   | Hardware | staff1   | 2026-12-23 09:39:25.654791+05
+  3 | Keyboard key stuck       | Low      | Hardware | student1 | 2026-12-23 09:39:25.663941+05
+(3 rows)
+
+ username | is_staff | is_superuser 
+----------+----------+--------------
+ admin    | t        | t
+ staff1   | f        | f
+ student1 | f        | f
+(3 rows)
+

@@ -1,0 +1,15 @@
+CampusFix — AI assistance
+English summary of the requirements and assistance requested in the conversation,
+organized by task (not a verbatim transcript of separate messages).
+
+1. Build a Django CampusFix project according to the Web Programming lab assessment.
+2. Follow all model, admin, migration and ORM query requirements in the paper.
+3. Build the ticket list and detail pages and a responsive frontend.
+4. Add the ticket form, validation, login, logout and reporter-only editing.
+5. Use PostgreSQL and provide a way to show the database tables.
+6. Keep the required Git history, project structure, and ZIP submission format.
+7. Include an explanation of the files and steps so I can prepare for the viva.
+
+AI assistance included generating and testing the project code, organizing the
+documentation and packaging the project. Review and practice the implementation
+before presenting it.
