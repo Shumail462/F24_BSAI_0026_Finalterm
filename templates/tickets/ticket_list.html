@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Tickets{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">IT Helpdesk</p>
+    <h1>All tickets</h1>
+    <p class="muted">View reported campus IT issues, newest first.</p>
+  </div>
+</div>
+<section class="panel">
+  {% if tickets %}
+  <div class="table-scroll">
+    <table class="ticket-table">
+      <thead><tr><th>Ticket</th><th>Priority</th><th>Category</th><th>Reporter</th><th>Created</th></tr></thead>
+      <tbody>
+      {% for ticket in tickets %}
+        <tr>
+          <td><a class="ticket-link" href="{% url 'ticket_detail' ticket.pk %}">{{ ticket.title }}</a><small class="ticket-id">#{{ ticket.pk }}</small></td>
+          <td><span class="priority priority-{{ ticket.priority|lower }}">{{ ticket.get_priority_display }}</span></td>
+          <td>{{ ticket.category.name }}</td>
+          <td>{{ ticket.reporter.username }}</td>
+          <td class="date-cell">{{ ticket.created_at|date:"d M Y" }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty"><h2>No tickets yet.</h2><p class="muted">Reported issues will appear here.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

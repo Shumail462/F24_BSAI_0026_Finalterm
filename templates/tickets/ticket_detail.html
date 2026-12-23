@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ ticket.title }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'ticket_list' %}">← Back to tickets</a>
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">Ticket #{{ ticket.pk }}</p>
+    <h1>{{ ticket.title }}</h1>
+    <span class="priority priority-{{ ticket.priority|lower }}">{{ ticket.get_priority_display }}</span>
+  </div>
+</div>
+<section class="panel detail-panel">
+  <h2>Description</h2>
+  <div class="description">{{ ticket.description|linebreaks }}</div>
+  <dl class="detail-grid">
+    <div><dt>Category</dt><dd>{{ ticket.category.name }}</dd></div>
+    <div><dt>Reporter</dt><dd>{{ ticket.reporter.username }}</dd></div>
+    <div><dt>Priority</dt><dd>{{ ticket.get_priority_display }}</dd></div>
+    <div><dt>Created</dt><dd>{{ ticket.created_at|date:"d M Y, g:i A" }}</dd></div>
+  </dl>
+</section>
+{% endblock %}
